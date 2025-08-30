@@ -1,0 +1,50 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Pessoa {
+  id           Int      @id @default(autoincrement())
+  publicId     String   @unique @default(uuid()) @map("public_id") @db.VarChar(36)
+  nome         String   @db.VarChar(255)
+  sobrenome    String   @db.VarChar(255)
+  criadoEm     DateTime @default(now()) @map("criado_em")
+  atualizadoEm DateTime @updatedAt @map("atualizado_em")
+
+  usuario Usuario?
+
+  @@map("pessoas")
+}
+
+model Usuario {
+  id           Int         @id @default(autoincrement())
+  publicId     String      @unique @default(uuid()) @map("public_id") @db.VarChar(36)
+  pessoaId     Int         @unique @map("pessoa_id")
+  email        String      @unique @db.VarChar(255)
+  senha        String      @db.VarChar(255)
+  nivelAcesso  NivelAcesso @map("nivel_acesso")
+  criadoEm     DateTime    @default(now()) @map("criado_em")
+  atualizadoEm DateTime    @updatedAt @map("atualizado_em")
+
+  pessoa Pessoa @relation(fields: [pessoaId], references: [id])
+
+  @@map("usuarios")
+}
+
+enum NivelAcesso {
+  ADMIN
+  USER
+
+  @@map("nivel_acesso")
+}
