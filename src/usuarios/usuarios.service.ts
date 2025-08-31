@@ -3,32 +3,35 @@ import { CreateUsuarioDto } from './dto/create-usuario.dto';
 import { UpdateUsuarioDto } from './dto/update-usuario.dto';
 import type { IUsuariosRepository } from './interface/usuarios.interface';
 import { USUARIOS_REPOSITORY } from './tokens/usuarios.tokens';
+import { UsuarioValidacaoService } from './application/usuario-validacao.service';
 
 @Injectable()
 export class UsuariosService {
   constructor(
     @Inject(USUARIOS_REPOSITORY)
-    private readonly usuariosRepository: IUsuariosRepository,
+    private readonly usuariosRepo: IUsuariosRepository,
+    private usuarioValidacao: UsuarioValidacaoService,
   ) {}
 
   async create(createUsuarioDto: CreateUsuarioDto) {
-    const user = await this.usuariosRepository.create(createUsuarioDto);
-    return user;
+    await this.usuarioValidacao.validarCriacao(createUsuarioDto);
+
+    return await this.usuariosRepo.create(createUsuarioDto);
   }
 
   async findAll() {
-    return await this.usuariosRepository.findAll();
+    return await this.usuariosRepo.findAll();
   }
 
   async findOne(id: number) {
-    return await this.usuariosRepository.findById(id);
+    return await this.usuariosRepo.findById(id);
   }
 
   async update(id: number, updateUsuarioDto: UpdateUsuarioDto) {
-    return await this.usuariosRepository.update(id, updateUsuarioDto);
+    return await this.usuariosRepo.update(id, updateUsuarioDto);
   }
 
   async remove(id: number) {
-    return await this.usuariosRepository.delete(id);
+    return await this.usuariosRepo.delete(id);
   }
 }

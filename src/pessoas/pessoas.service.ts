@@ -8,26 +8,26 @@ import { PESSOAS_REPOSITORY } from './tokens/pessoas.tokens';
 export class PessoasService {
   constructor(
     @Inject(PESSOAS_REPOSITORY)
-    private readonly pessoasRepository: IPessoasRepository,
+    private readonly pessoasRepo: IPessoasRepository,
   ) {}
 
   async create(createPessoaDto: CreatePessoaDto) {
-    return this.pessoasRepository.create(createPessoaDto);
+    return this.pessoasRepo.create(createPessoaDto);
   }
 
   async findAll() {
-    return this.pessoasRepository.findAll();
+    return this.pessoasRepo.findAll();
   }
 
   async findOne(id: number) {
-    return this.pessoasRepository.findById(id);
+    return this.pessoasRepo.findById(id);
   }
 
   async update(id: number, updatePessoaDto: UpdatePessoaDto) {
-    return this.pessoasRepository.update(id, updatePessoaDto);
+    return this.pessoasRepo.update(id, updatePessoaDto);
   }
 
   async remove(id: number) {
-    return this.pessoasRepository.delete(id);
+    return this.pessoasRepo.delete(id);
   }
 }

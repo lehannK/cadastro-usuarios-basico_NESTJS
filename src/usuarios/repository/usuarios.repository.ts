@@ -38,6 +38,12 @@ class UsuariosRepository implements IUsuariosRepository {
       where: { id },
     });
   }
+
+  async findByEmail(email: string): Promise<Usuario | null> {
+    return this.prisma.usuario.findUnique({
+      where: { email },
+    });
+  }
 }
 
 export default UsuariosRepository;

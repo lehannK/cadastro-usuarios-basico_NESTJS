@@ -1,4 +1,5 @@
 import { NivelAcesso } from '@prisma/client';
+import { Transform } from 'class-transformer';
 import {
   IsInt,
   IsEmail,
@@ -12,9 +13,11 @@ import {
 export class CreateUsuarioDto {
   @IsInt()
   @IsPositive()
+  @Transform(({ value }) => +value)
   pessoaId!: number;
 
   @IsEmail()
+  @Transform(({ value }: { value: string }) => value?.toLowerCase())
   email!: string;
 
   @IsString()
