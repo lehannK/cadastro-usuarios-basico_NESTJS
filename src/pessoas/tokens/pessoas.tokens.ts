@@ -1,0 +1,1 @@
+export const PESSOAS_REPOSITORY = Symbol('PESSOAS_REPOSITORY');

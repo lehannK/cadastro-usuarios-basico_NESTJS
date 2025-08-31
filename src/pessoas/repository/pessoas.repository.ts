@@ -3,10 +3,10 @@ import { CreatePessoaDto } from '../dto/create-pessoa.dto';
 import { UpdatePessoaDto } from '../dto/update-pessoa.dto';
 import { PrismaService } from 'src/prisma.service';
 import { Pessoa } from '@prisma/client';
-import { IPessoa } from '../interface/pessoa.interface';
+import { IPessoasRepository } from '../interface/pessoas.interface';
 
 @Injectable()
-export class PessoaRepository implements IPessoa {
+export class PessoasRepository implements IPessoasRepository {
   constructor(private prisma: PrismaService) {}
 
   async create(data: CreatePessoaDto): Promise<Pessoa> {

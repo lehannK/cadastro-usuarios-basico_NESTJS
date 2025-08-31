@@ -2,7 +2,7 @@ import { Pessoa } from '@prisma/client';
 import { CreatePessoaDto } from '../dto/create-pessoa.dto';
 import { UpdatePessoaDto } from '../dto/update-pessoa.dto';
 
-export interface IPessoa {
+export interface IPessoasRepository {
   create(data: CreatePessoaDto): Promise<Pessoa>;
   findAll(): Promise<Pessoa[]>;
   findById(id: number): Promise<Pessoa | null>;
