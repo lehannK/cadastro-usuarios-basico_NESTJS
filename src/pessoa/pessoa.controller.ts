@@ -15,7 +15,7 @@ import { UpdatePessoaDto } from './dto/update-pessoa.dto';
 export class PessoaController {
   constructor(private readonly pessoaService: PessoaService) {}
 
-  @Post()
+  @Post('/registrar')
   create(@Body() createPessoaDto: CreatePessoaDto) {
     return this.pessoaService.create(createPessoaDto);
   }
