@@ -13,5 +13,6 @@ import { PESSOAS_REPOSITORY } from './tokens/pessoas.tokens';
       useClass: PessoasRepository,
     },
   ],
+  exports: [PESSOAS_REPOSITORY],
 })
 export class PessoasModule {}

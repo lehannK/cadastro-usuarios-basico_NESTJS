@@ -1,0 +1,43 @@
+import { Injectable } from '@nestjs/common';
+import { Usuario } from '@prisma/client';
+import { PrismaService } from 'src/infra/database/prisma.service';
+import { CreateUsuarioDto } from '../dto/create-usuario.dto';
+import { UpdateUsuarioDto } from '../dto/update-usuario.dto';
+import type { IUsuariosRepository } from '../interface/usuarios.interface';
+
+@Injectable()
+class UsuariosRepository implements IUsuariosRepository {
+  constructor(private prisma: PrismaService) {}
+
+  async create(data: CreateUsuarioDto): Promise<Usuario> {
+    const usuario = await this.prisma.usuario.create({
+      data,
+    });
+    return usuario;
+  }
+
+  async findAll(): Promise<Usuario[]> {
+    return this.prisma.usuario.findMany();
+  }
+
+  async findById(id: number): Promise<Usuario | null> {
+    return this.prisma.usuario.findUnique({
+      where: { id },
+    });
+  }
+
+  async update(id: number, data: UpdateUsuarioDto): Promise<Usuario> {
+    return this.prisma.usuario.update({
+      where: { id },
+      data,
+    });
+  }
+
+  async delete(id: number): Promise<Usuario> {
+    return this.prisma.usuario.delete({
+      where: { id },
+    });
+  }
+}
+
+export default UsuariosRepository;
