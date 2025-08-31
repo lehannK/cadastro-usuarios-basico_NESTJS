@@ -1,13 +1,14 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { UsuariosService } from './usuarios.service';
 import { UsuariosModule } from './usuarios.module';
+import { PrismaModule } from '../infra/database/prisma.module';
 
 describe('UsuariosService', () => {
   let service: UsuariosService;
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      imports: [UsuariosModule],
+      imports: [UsuariosModule, PrismaModule],
     }).compile();
 
     service = module.get<UsuariosService>(UsuariosService);
