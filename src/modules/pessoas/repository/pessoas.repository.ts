@@ -1,9 +1,9 @@
 import { Injectable } from '@nestjs/common';
 import { CreatePessoaDto } from '../dto/create-pessoa.dto';
 import { UpdatePessoaDto } from '../dto/update-pessoa.dto';
-import { PrismaService } from '../../infra/database/prisma.service';
 import type { Pessoa } from '@prisma/client';
 import type { IPessoasRepository } from '../interface/pessoas.interface';
+import { PrismaService } from 'src/infra/database/prisma.service';
 
 @Injectable()
 export class PessoasRepository implements IPessoasRepository {

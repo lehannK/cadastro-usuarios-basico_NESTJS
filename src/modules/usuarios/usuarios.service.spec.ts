@@ -1,20 +1,20 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { UsuariosController } from './usuarios.controller';
+import { UsuariosService } from './usuarios.service';
 import { UsuariosModule } from './usuarios.module';
-import { PrismaModule } from '../infra/database/prisma.module';
+import { PrismaModule } from 'src/infra/database/prisma.module';
 
-describe('UsuariosController', () => {
-  let controller: UsuariosController;
+describe('UsuariosService', () => {
+  let service: UsuariosService;
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
       imports: [UsuariosModule, PrismaModule],
     }).compile();
 
-    controller = module.get<UsuariosController>(UsuariosController);
+    service = module.get<UsuariosService>(UsuariosService);
   });
 
   it('should be defined', () => {
-    expect(controller).toBeDefined();
+    expect(service).toBeDefined();
   });
 });

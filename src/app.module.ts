@@ -1,12 +1,13 @@
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { PessoasModule } from './pessoas/pessoas.module';
 import { PrismaModule } from './infra/database/prisma.module';
-import { UsuariosModule } from './usuarios/usuarios.module';
+import { AuthModule } from './modules/auth/auth.module';
+import { PessoasModule } from './modules/pessoas/pessoas.module';
+import { UsuariosModule } from './modules/usuarios/usuarios.module';
 
 @Module({
-  imports: [PessoasModule, PrismaModule, UsuariosModule],
+  imports: [PessoasModule, PrismaModule, UsuariosModule, AuthModule],
   controllers: [AppController],
   providers: [AppService],
 })

@@ -4,5 +4,8 @@
   "sourceRoot": "src",
   "compilerOptions": {
     "deleteOutDir": true
+  },
+  "scripts": {
+    "g:resource": "nest g resource --path src/modules"
   }
 }
