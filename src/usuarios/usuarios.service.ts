@@ -1,9 +1,10 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { CreateUsuarioDto } from './dto/create-usuario.dto';
 import { UpdateUsuarioDto } from './dto/update-usuario.dto';
-import type { IUsuariosRepository } from './interface/usuarios.interface';
 import { USUARIOS_REPOSITORY } from './tokens/usuarios.tokens';
 import { UsuarioValidacaoService } from './application/usuario-validacao.service';
+import type { IUsuariosRepository } from './interface/usuarios.interface';
+import { HashUtil } from 'src/infra/common/utils/password.util';
 
 @Injectable()
 export class UsuariosService {
@@ -15,6 +16,9 @@ export class UsuariosService {
 
   async create(createUsuarioDto: CreateUsuarioDto) {
     await this.usuarioValidacao.validarCriacao(createUsuarioDto);
+
+    const hashedPassword = await HashUtil.hashPassword(createUsuarioDto.senha);
+    createUsuarioDto.senha = hashedPassword;
 
     return await this.usuariosRepo.create(createUsuarioDto);
   }

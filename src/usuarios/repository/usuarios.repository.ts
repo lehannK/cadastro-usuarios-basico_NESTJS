@@ -44,6 +44,12 @@ class UsuariosRepository implements IUsuariosRepository {
       where: { email },
     });
   }
+
+  async findByPessoaId(pessoaId: number): Promise<Usuario | null> {
+    return this.prisma.usuario.findFirst({
+      where: { pessoaId },
+    });
+  }
 }
 
 export default UsuariosRepository;

@@ -9,4 +9,5 @@ export interface IUsuariosRepository {
   update(id: number, data: UpdateUsuarioDto): Promise<Usuario>;
   delete(id: number): Promise<Usuario>;
   findByEmail(email: string): Promise<Usuario | null>;
+  findByPessoaId(pessoaId: number): Promise<Usuario | null>;
 }

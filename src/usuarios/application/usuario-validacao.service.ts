@@ -21,6 +21,7 @@ export class UsuarioValidacaoService {
     await Promise.all([
       this.validarPessoaExiste(dto.pessoaId),
       this.validarEmailUnico(dto.email),
+      this.validarPessoaJaTemUsuario(dto.pessoaId),
     ]);
   }
 
@@ -34,5 +35,11 @@ export class UsuarioValidacaoService {
   private async validarEmailUnico(email: string) {
     const usuario = await this.usuariosRepo.findByEmail(email);
     if (usuario) throw new ConflictException('Email já em uso');
+  }
+
+  private async validarPessoaJaTemUsuario(pessoaId: number) {
+    const usuario = await this.usuariosRepo.findByPessoaId(pessoaId);
+    if (usuario)
+      throw new ConflictException('Essa pessoa já possui um usuário associado');
   }
 }
