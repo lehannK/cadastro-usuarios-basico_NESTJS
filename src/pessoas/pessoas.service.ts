@@ -1,8 +1,8 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { CreatePessoaDto } from './dto/create-pessoa.dto';
 import { UpdatePessoaDto } from './dto/update-pessoa.dto';
-import type { IPessoasRepository } from './interface/pessoas.interface';
 import { PESSOAS_REPOSITORY } from './tokens/pessoas.tokens';
+import type { IPessoasRepository } from './interface/pessoas.interface';
 
 @Injectable()
 export class PessoasService {

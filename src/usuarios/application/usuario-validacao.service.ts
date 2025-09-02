@@ -6,9 +6,9 @@ import {
 } from '@nestjs/common';
 import { CreateUsuarioDto } from '../dto/create-usuario.dto';
 import { USUARIOS_REPOSITORY } from '../tokens/usuarios.tokens';
-import { PESSOAS_REPOSITORY } from 'src/pessoas/tokens/pessoas.tokens';
+import { PESSOAS_REPOSITORY } from '../../pessoas/tokens/pessoas.tokens';
 import type { IUsuariosRepository } from '../interface/usuarios.interface';
-import type { IPessoasRepository } from 'src/pessoas/interface/pessoas.interface';
+import type { IPessoasRepository } from '../../pessoas/interface/pessoas.interface';
 
 @Injectable()
 export class UsuarioValidacaoService {
