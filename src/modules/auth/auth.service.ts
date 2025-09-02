@@ -1,26 +1,44 @@
-import { Injectable } from '@nestjs/common';
-import { CreateAuthDto } from './dto/create-auth.dto';
-import { UpdateAuthDto } from './dto/update-auth.dto';
+import { JwtService } from '@nestjs/jwt';
+import {
+  Inject,
+  Injectable,
+  NotFoundException,
+  UnauthorizedException,
+} from '@nestjs/common';
+import { LoginDto } from './dto/login.dto';
+import { HashUtil } from 'src/common/utils/password.util';
+import { USUARIOS_REPOSITORY } from '../usuarios/tokens/usuarios.tokens';
+import type { IUsuariosRepository } from '../usuarios/interface/usuarios.interface';
+
+type Payload = {
+  sub: number;
+  email: string;
+};
 
 @Injectable()
 export class AuthService {
-  create(createAuthDto: CreateAuthDto) {
-    return 'This action adds a new auth';
-  }
+  constructor(
+    @Inject(USUARIOS_REPOSITORY)
+    private readonly usuariosService: IUsuariosRepository,
+    private readonly jwtService: JwtService,
+  ) {}
 
-  findAll() {
-    return `This action returns all auth`;
-  }
+  async signIn({ email, senha }: LoginDto): Promise<{ access_token: string }> {
+    const usuario = await this.usuariosService.findByEmail(email);
+    if (!usuario)
+      throw new NotFoundException('Usuário não encontrado com este email');
 
-  findOne(id: number) {
-    return `This action returns a #${id} auth`;
-  }
+    const isPasswordValid = await HashUtil.comparePassword(
+      senha,
+      usuario.senha,
+    );
+    if (!isPasswordValid)
+      throw new UnauthorizedException('E-mail ou senha inválidos');
 
-  update(id: number, updateAuthDto: UpdateAuthDto) {
-    return `This action updates a #${id} auth`;
-  }
+    const payload: Payload = { sub: usuario.id, email: usuario.email };
 
-  remove(id: number) {
-    return `This action removes a #${id} auth`;
+    return {
+      access_token: await this.jwtService.signAsync(payload),
+    };
   }
 }

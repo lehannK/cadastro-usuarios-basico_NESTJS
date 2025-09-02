@@ -21,5 +21,11 @@ import UsuariosRepository from './repository/usuarios.repository';
       useClass: PessoasRepository,
     },
   ],
+  exports: [
+    UsuariosService,
+    UsuarioValidacaoService,
+    USUARIOS_REPOSITORY,
+    PESSOAS_REPOSITORY,
+  ],
 })
 export class UsuariosModule {}

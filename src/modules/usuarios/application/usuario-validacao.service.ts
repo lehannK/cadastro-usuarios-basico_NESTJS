@@ -18,11 +18,9 @@ export class UsuarioValidacaoService {
   ) {}
 
   async validarCriacao(dto: CreateUsuarioDto) {
-    await Promise.all([
-      this.validarPessoaExiste(dto.pessoaId),
-      this.validarEmailUnico(dto.email),
-      this.validarPessoaJaTemUsuario(dto.pessoaId),
-    ]);
+    await this.validarPessoaExiste(dto.pessoaId);
+    await this.validarEmailUnico(dto.email);
+    await this.validarPessoaJaTemUsuario(dto.pessoaId);
   }
 
   private async validarPessoaExiste(pessoaId: number) {
