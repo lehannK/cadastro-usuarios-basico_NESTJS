@@ -30,6 +30,7 @@ export class UsuarioValidacaoService {
         'Nenhuma pessoa encontrada para o ID fornecido',
       );
   }
+
   private async validarEmailUnico(email: string) {
     const usuario = await this.usuariosRepo.findByEmail(email);
     if (usuario) throw new ConflictException('Email já em uso');

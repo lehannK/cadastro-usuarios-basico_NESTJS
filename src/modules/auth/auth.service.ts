@@ -23,7 +23,10 @@ export class AuthService {
     private readonly jwtService: JwtService,
   ) {}
 
-  async signIn({ email, senha }: LoginDto): Promise<{ access_token: string }> {
+  async signIn(
+    { email, senha }: LoginDto,
+    remember: string,
+  ): Promise<{ access_token: string }> {
     const usuario = await this.usuariosService.findByEmail(email);
     if (!usuario)
       throw new NotFoundException('Usuário não encontrado com este email');
@@ -37,8 +40,10 @@ export class AuthService {
 
     const payload: Payload = { sub: usuario.id, email: usuario.email };
 
-    return {
-      access_token: await this.jwtService.signAsync(payload),
-    };
+    const token = await this.jwtService.signAsync(payload, {
+      expiresIn: remember === 'true' ? '7d' : '1d',
+    });
+
+    return { ...payload, access_token: token };
   }
 }

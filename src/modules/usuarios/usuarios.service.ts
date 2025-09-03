@@ -1,5 +1,5 @@
 import { Injectable, Inject } from '@nestjs/common';
-import { HashUtil } from 'src/infra/common/utils/password.util';
+import { HashUtil } from 'src/common/utils/password.util';
 import { CreateUsuarioDto } from './dto/create-usuario.dto';
 import { UpdateUsuarioDto } from './dto/update-usuario.dto';
 import { USUARIOS_REPOSITORY } from './tokens/usuarios.tokens';
