@@ -13,6 +13,8 @@ import type { IUsuariosRepository } from '../usuarios/interface/usuarios.interfa
 type Payload = {
   sub: number;
   email: string;
+  access_token?: string;
+  expires_in?: Date;
 };
 
 @Injectable()
@@ -23,10 +25,7 @@ export class AuthService {
     private readonly jwtService: JwtService,
   ) {}
 
-  async signIn(
-    { email, senha }: LoginDto,
-    remember: string,
-  ): Promise<{ access_token: string }> {
+  async signIn({ email, senha }: LoginDto, remember: string): Promise<Payload> {
     const usuario = await this.usuariosService.findByEmail(email);
     if (!usuario)
       throw new NotFoundException('Usuário não encontrado com este email');
@@ -44,6 +43,11 @@ export class AuthService {
       expiresIn: remember === 'true' ? '7d' : '1d',
     });
 
-    return { ...payload, access_token: token };
+    const expirationDate = new Date();
+    expirationDate.setDate(
+      expirationDate.getDate() + (remember === 'true' ? 7 : 1),
+    );
+
+    return { ...payload, access_token: token, expires_in: expirationDate };
   }
 }
