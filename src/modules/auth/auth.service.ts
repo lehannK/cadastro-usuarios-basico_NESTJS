@@ -27,14 +27,10 @@ export class AuthService {
 
   async signIn({ email, senha }: LoginDto, remember: string): Promise<Payload> {
     const usuario = await this.usuariosService.findByEmail(email);
-    if (!usuario)
-      throw new NotFoundException('Usuário não encontrado com este email');
+    if (!usuario) throw new NotFoundException('E-mail ou senha inválidos');
 
-    const isPasswordValid = await HashUtil.comparePassword(
-      senha,
-      usuario.senha,
-    );
-    if (!isPasswordValid)
+    const isSenhaValida = await HashUtil.comparePassword(senha, usuario.senha);
+    if (!isSenhaValida)
       throw new UnauthorizedException('E-mail ou senha inválidos');
 
     const payload: Payload = { sub: usuario.id, email: usuario.email };
